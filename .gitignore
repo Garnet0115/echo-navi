@@ -1,0 +1,3 @@
+build/
+*.apk
+src/res/drawable-nodpi/icon.png
