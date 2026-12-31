@@ -48,3 +48,52 @@ it does not read window content.
 ## License
 
 MIT. Author: Muse feat.Garnet
+
+---
+
+## 日本語
+
+Muse Echo Naviは、BLU（ブートローダーアンロック）済みEcho ShowのFire OS向け
+フローティングナビゲーションバーです。Echo Showは `qemu.hw.mainkeys=0` が
+入っていてもシステムのナビバーが表示されないため、アプリに入ると戻る手段が
+なくなります。本アプリは画面上に◁○□バーを常駐させてそれを解決します。
+
+Echo Show 8 第2世代（`athena`、Fire OS 7860）をsaiyaku-athena + boot-rootで
+アンロックし、Alexaを維持したままNewPipeやNova Launcherを入れた環境で
+動作確認しています。
+
+### 機能
+
+- ◁ 戻る（ユーザー補助サービス経由）
+- ○ ホーム。長押しでNova Launcherと標準ホーム（`com.amazon.paladin`）を切替
+- □ アプリドロワー（内蔵）。NewPipe起動や履歴にも変更可能。
+  ※Echo ShowのFire OSには履歴画面自体が無いため、履歴は無反応です
+- ドラッグで自由移動、位置は保存され再起動後も復元
+- 無操作で薄くなる（薄さ・秒数は設定可能）
+- 設定画面: バーの大きさ（50〜150%）、無操作時の薄さ、薄くなるまでの秒数、
+  □ボタンの動作
+
+### インストール
+
+root ADB（boot-root等）で権限を2つ付与する必要があります。
+
+```sh
+adb install muse-echo-navi-v1.0.0.apk
+adb shell appops set app.garnet.muse.echobtn SYSTEM_ALERT_WINDOW allow
+adb shell settings get secure enabled_accessibility_services
+# 空/nullの場合:
+adb shell settings put secure enabled_accessibility_services app.garnet.muse.echobtn/app.garnet.muse.echobtn.NavAccessibilityService
+# 既に何か入っている場合は上書きせず、末尾に
+# ":app.garnet.muse.echobtn/app.garnet.muse.echobtn.NavAccessibilityService" を追記
+adb shell settings put secure accessibility_enabled 1
+adb shell am start-foreground-service -n app.garnet.muse.echobtn/.BtnService
+```
+
+ユーザー補助サービスは戻る/履歴のグローバルアクション専用で、
+画面内容は読み取りません。
+
+### 注意
+
+- ○長押しの切替は相手ランチャーの明示起動で、デフォルトホームは変更しません。
+  `com.amazon.paladin` を無効化していると標準ホームへ戻れません
+- アンインストール: `adb uninstall app.garnet.muse.echobtn`
