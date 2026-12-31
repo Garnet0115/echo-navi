@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(Color.rgb(24, 24, 32));
 
         TextView title = new TextView(this);
-        title.setText("Museナビバー設定");
+        title.setText("Navi設定 (Navi Setting)");
         title.setTextColor(Color.rgb(255, 183, 197));
         title.setTextSize(28);
         root.addView(title);
@@ -150,6 +150,16 @@ public class MainActivity extends Activity {
             }
         });
         root.addView(resetPos);
+
+        Button update = new Button(this);
+        update.setText("アップデートを確認 (Check for updates)");
+        update.setTextSize(16);
+        update.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Updater.check(MainActivity.this, true);
+            }
+        });
+        root.addView(update);
 
         ScrollView scroll = new ScrollView(this);
         scroll.addView(root);

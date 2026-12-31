@@ -1,4 +1,4 @@
-# Muse Echo Navi
+# Echo Navi
 
 A floating ◁ ○ □ navigation bar for unlocked/rooted Amazon Echo Show devices
 running Fire OS, where the system navigation bar is suppressed
@@ -25,7 +25,7 @@ sideloading apps such as NewPipe and Nova Launcher.
 Requires root ADB (e.g. boot-root) to grant two permissions:
 
 ```sh
-adb install muse-echo-navi-v1.0.0.apk
+adb install echo-navi-v1.1.0.apk
 adb shell appops set app.garnet.muse.echobtn SYSTEM_ALERT_WINDOW allow
 adb shell settings get secure enabled_accessibility_services
 # if empty/null:
@@ -45,6 +45,12 @@ it does not read window content.
   `com.amazon.paladin`, switching back to the stock home will fail.
 - Uninstall: `adb uninstall app.garnet.muse.echobtn`
 
+## Self-update
+
+Settings screen ("Navi設定 / Navi Setting") has a "Check for updates"
+button. It checks GitHub Releases, downloads the new APK, and opens the
+system installer (you may need to allow installing unknown apps once).
+
 ## License
 
 MIT. Author: Muse feat.Garnet
@@ -53,7 +59,7 @@ MIT. Author: Muse feat.Garnet
 
 ## 日本語
 
-Muse Echo Naviは、BLU（ブートローダーアンロック）済みEcho ShowのFire OS向け
+Echo Naviは、BLU（ブートローダーアンロック）済みEcho ShowのFire OS向け
 フローティングナビゲーションバーです。Echo Showは `qemu.hw.mainkeys=0` が
 入っていてもシステムのナビバーが表示されないため、アプリに入ると戻る手段が
 なくなります。本アプリは画面上に◁○□バーを常駐させてそれを解決します。
@@ -78,7 +84,7 @@ Echo Show 8 第2世代（`athena`、Fire OS 7860）をsaiyaku-athena + boot-root
 root ADB（boot-root等）で権限を2つ付与する必要があります。
 
 ```sh
-adb install muse-echo-navi-v1.0.0.apk
+adb install echo-navi-v1.1.0.apk
 adb shell appops set app.garnet.muse.echobtn SYSTEM_ALERT_WINDOW allow
 adb shell settings get secure enabled_accessibility_services
 # 空/nullの場合:
@@ -91,6 +97,12 @@ adb shell am start-foreground-service -n app.garnet.muse.echobtn/.BtnService
 
 ユーザー補助サービスは戻る/履歴のグローバルアクション専用で、
 画面内容は読み取りません。
+
+### 自己アップデート
+
+設定画面（Navi設定）の「アップデートを確認」から、GitHub Releasesの
+最新版を確認してダウンロードし、インストーラを開きます。
+初回のみ「不明なアプリのインストール」の許可が必要な場合があります。
 
 ### 注意
 

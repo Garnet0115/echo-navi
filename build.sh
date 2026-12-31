@@ -6,14 +6,14 @@ set -euo pipefail
 cd "$(dirname "$0")"
 BT="${ANDROID_HOME:?set ANDROID_HOME}/build-tools/35.0.0"
 ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
-OUT="$PWD/muse-echo-navi-v1.0.0.apk"
+OUT="$PWD/echo-navi-v1.1.0.apk"
 python3 tools/make_icon.py
 rm -rf build && mkdir -p build/compiled build/classes build/dex
 "$BT/aapt2" compile --dir src/res -o build/compiled/res.zip
 "$BT/aapt2" link -o build/unsigned.apk -I "$ANDROID_JAR" \
   --manifest src/AndroidManifest.xml \
   --min-sdk-version 26 --target-sdk-version 28 \
-  --version-code 100 --version-name 1.0.0 \
+  --version-code 110 --version-name 1.1.0 \
   --java build/gen \
   build/compiled/res.zip
 javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$ANDROID_JAR" \

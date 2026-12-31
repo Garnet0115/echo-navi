@@ -69,10 +69,10 @@ public class BtnService extends Service {
         NotificationManager nm = getSystemService(NotificationManager.class);
         if (nm != null && nm.getNotificationChannel("btn") == null) {
             nm.createNotificationChannel(new NotificationChannel(
-                    "btn", "Museナビバー", NotificationManager.IMPORTANCE_MIN));
+                    "btn", "Echo Navi", NotificationManager.IMPORTANCE_MIN));
         }
         return new Notification.Builder(this, "btn")
-                .setContentTitle("Museナビバー")
+                .setContentTitle("Echo Navi")
                 .setContentText("○タップでホーム、○長押しでNova/標準切替")
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .build();
