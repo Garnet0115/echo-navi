@@ -1,5 +1,7 @@
 # Echo Navi
 
+**English** | [日本語](#日本語) | [中文](README.zh.md) | [한국어](README.ko.md) | [Español](README.es.md)
+
 A floating ◁ ○ □ navigation bar for unlocked/rooted Amazon Echo Show devices
 running Fire OS, where the system navigation bar is suppressed
 (`qemu.hw.mainkeys=0` is already set, yet no bar is shown).
@@ -102,21 +104,22 @@ adb shell am start-foreground-service -n app.garnet.muse.echobtn/.BtnService
 ユーザー補助サービスは戻る/履歴のグローバルアクション専用で、
 画面内容は読み取りません。
 
-### 自己アップデート
-
-設定画面（Navi設定）の「アップデートを確認」から、GitHub Releasesの
-最新版を確認してダウンロードし、インストーラを開きます。
-初回のみ「不明なアプリのインストール」の許可が必要な場合があります。
-
 ### 注意
 
 - ○長押しの切替は相手ランチャーの明示起動で、デフォルトホームは変更しません。
   `com.amazon.paladin` を無効化していると標準ホームへ戻れません
 - アンインストール: `adb uninstall app.garnet.muse.echobtn`
 
+### 自己アップデート
+
+設定画面（Navi設定）の「アップデートを確認」から、GitHub Releasesの
+最新版を確認してダウンロードし、インストーラを開きます。
+初回のみ「不明なアプリのインストール」の許可が必要な場合があります。
+
 ### 作者について
 
-日本在住、自称アイデアマンです。
-興味と発想力はあるのかと思いますが、プログラミングが全然できないので、そっち方面は頼れる相棒に任せてます。
-世界中の先駆者に敬意を。
-そしてみんなの意見や、気になるエッジケースはドシドシ連絡ください。
+日本在住、自称アイデアマンです。興味と発想力はあるのかと思いますが、プログラミングが全然できないので、そっち方面は頼れる相棒に任せてます。世界中の先駆者に敬意を。そしてみんなの意見や、気になるエッジケースはドシドシ連絡ください。
+
+### ライセンス
+
+MIT。作者: Muse feat.Garnet
