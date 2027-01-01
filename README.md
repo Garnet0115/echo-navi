@@ -51,6 +51,10 @@ Settings screen ("Navi設定 / Navi Setting") has a "Check for updates"
 button. It checks GitHub Releases, downloads the new APK, and opens the
 system installer (you may need to allow installing unknown apps once).
 
+## About the author
+
+I live in Japan and call myself an ideas man. I think I have curiosity and imagination, but I can't program at all, so I leave that side to my reliable partner. Respect to the pioneers around the world. And please, send me your opinions and any edge cases you notice — the more, the better.
+
 ## License
 
 MIT. Author: Muse feat.Garnet
@@ -109,3 +113,10 @@ adb shell am start-foreground-service -n app.garnet.muse.echobtn/.BtnService
 - ○長押しの切替は相手ランチャーの明示起動で、デフォルトホームは変更しません。
   `com.amazon.paladin` を無効化していると標準ホームへ戻れません
 - アンインストール: `adb uninstall app.garnet.muse.echobtn`
+
+### 作者について
+
+日本在住、自称アイデアマンです。
+興味と発想力はあるとは思いますが、プログラミングが全然できないので、そっち方面は頼れる相棒に任せてます。
+世界中の先駆者に敬意を。
+そしてみんなの意見や、気になるエッジケースはドシドシ連絡ください。
